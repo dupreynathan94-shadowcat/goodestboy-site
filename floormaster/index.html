@@ -261,7 +261,8 @@
         <p>Tell me about your shop and I&rsquo;ll get you set up with your 30-day free trial. No card, no obligation &mdash; just try it on real jobs and see if it fits.</p>
         <p class="email-line">Or email directly:<br><a id="addrLink" href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a></p>
       </div>
-      <form id="trial-form" class="card" autocomplete="on">
+      <form id="trial-form" class="card" autocomplete="on" novalidate>
+        <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></label></div>
         <label class="first" for="f-name">Your name <span class="req">*</span></label>
         <input id="f-name" name="name" type="text" required>
         <div class="row2">
@@ -276,6 +277,10 @@
         </div>
         <div class="row2">
           <div>
+            <label for="f-phone">Phone</label>
+            <input id="f-phone" name="phone" type="tel">
+          </div>
+          <div>
             <label for="f-seats">How many will measure?</label>
             <select id="f-seats" name="seats">
               <option value="">Select&hellip;</option>
@@ -284,19 +289,16 @@
               <option>21+ seats</option>
             </select>
           </div>
-          <div>
-            <label for="f-trade">Your trade</label>
-            <input id="f-trade" name="trade" type="text" placeholder="e.g. flooring, tile, backsplash">
-          </div>
         </div>
+        <label for="f-trade">Your trade</label>
+        <input id="f-trade" name="trade" type="text" placeholder="e.g. flooring, tile, backsplash">
         <label for="f-note">Anything else? (optional)</label>
         <textarea id="f-note" name="note" placeholder="Tell me about your shop or what you want to measure."></textarea>
         <div class="form-actions">
-          <button id="copyBtn" type="button" class="btn primary">Copy my message</button>
-          <a id="mailLink" class="btn ghost" href="mailto:nate@goodestboysoftware.com">Open email app</a>
+          <button id="submitBtn" type="submit" class="btn primary">Request my free trial</button>
         </div>
         <p id="formMsg" hidden></p>
-        <p class="form-note">This page can&rsquo;t send email on its own. &ldquo;Copy my message&rdquo; puts a ready-to-send note on your clipboard &mdash; paste it into an email to the address above. Nothing is sent until you send it.</p>
+        <p id="mailFallback" class="form-note" hidden>Couldn&rsquo;t send that automatically &mdash; please email <a href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a> and I&rsquo;ll get you set up.</p>
       </form>
     </div>
   </section>
@@ -310,35 +312,33 @@
 
 <script>
 (function(){
-  var addr='nate@goodestboysoftware.com';
+  var POST_URL='https://script.google.com/macros/s/AKfycbwjVc86Lg6rQi1v65kZXhdPX-AV1mNY1UAm-B6B8mzxQ-QfpI3nLB1fodkTPaE5onjF/exec';
+  var PRODUCT='FloorMaster';
   function $(id){return document.getElementById(id);}
-  function build(){
-    var n=$('f-name').value.trim(), co=$('f-company').value.trim(), e=$('f-email').value.trim(),
-        seats=$('f-seats').value.trim(), trade=$('f-trade').value.trim(), note=$('f-note').value.trim();
-    var subject='FloorMaster free trial'+(n?(' \u2014 '+n):'')+(co?(' ('+co+')'):'');
-    var lines=['Name: '+n];
-    if(co) lines.push('Company: '+co);
-    lines.push('Email: '+e);
-    if(seats) lines.push('Seats (who will measure): '+seats);
-    if(trade) lines.push('Trade: '+trade);
-    lines.push('', 'I would like to start the 30-day free trial of FloorMaster.');
-    if(note) lines.push('', note);
-    return {subject:subject, body:lines.join('\n')};
-  }
-  function updateLink(){
-    var b=build();
-    $('mailLink').href='mailto:'+addr+'?subject='+encodeURIComponent(b.subject)+'&body='+encodeURIComponent(b.body);
-  }
-  ['f-name','f-company','f-email','f-seats','f-trade','f-note'].forEach(function(id){var el=$(id); if(el) el.addEventListener('input',updateLink);});
-  document.addEventListener('DOMContentLoaded',updateLink); updateLink();
-  var form=$('trial-form'); if(form) form.addEventListener('submit',function(e){e.preventDefault();});
-  $('copyBtn').addEventListener('click',async function(){
-    var b=build();
-    var text='To: '+addr+'\nSubject: '+b.subject+'\n\n'+b.body;
-    try{ await navigator.clipboard.writeText(text); flash('Copied. Paste it into an email to '+addr+'.'); }
-    catch(err){ flash('Could not copy here \u2014 email me directly at '+addr+'.'); }
+  function flash(m,ok){ var el=$('formMsg'); el.textContent=m; el.hidden=false; el.style.color= ok ? 'var(--accent)' : '#c0392b'; }
+  function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
+  function cap(s,n){ s=(s||'').trim(); return s.length>n ? s.slice(0,n) : s; }
+  var form=$('trial-form');
+  form.addEventListener('submit', async function(ev){
+    ev.preventDefault();
+    if($('f-website').value){ flash('Thanks \u2014 we got your request. I\u2019ll be in touch shortly.',true); form.reset(); return; }
+    var name=cap($('f-name').value,200), email=cap($('f-email').value,200);
+    if(!name || !validEmail(email)){ flash('Please enter your name and a valid email address.',false); return; }
+    var company=cap($('f-company').value,200), phone=cap($('f-phone').value,200);
+    var seats=($('f-seats').value||'').trim(), trade=cap($('f-trade').value,200), note=cap($('f-note').value,2000);
+    var extra=[]; if(seats) extra.push('Seats: '+seats); if(trade) extra.push('Trade: '+trade);
+    var fullNote=cap((extra.length ? extra.join(' | ')+(note ? ('\n'+note) : '') : note),2000);
+    var data={ product:PRODUCT, name:name, company:company, email:email, phone:phone, note:fullNote, website:'' };
+    var btn=$('submitBtn'); var orig=btn.textContent; btn.disabled=true; btn.textContent='Sending\u2026'; flash('Sending\u2026',true);
+    try{
+      var r=await fetch(POST_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+      var j=await r.json();
+      if(j && j.ok){ flash('Thanks \u2014 we got your request. I\u2019ll be in touch shortly.',true); form.reset(); }
+      else { flash((j&&j.error) ? j.error : 'Something went wrong sending that.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig; }
+    }catch(err){
+      flash('Couldn\u2019t reach the server.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig;
+    }
   });
-  function flash(m){ var el=$('formMsg'); el.textContent=m; el.hidden=false; }
 })();
 </script>
 </body>
