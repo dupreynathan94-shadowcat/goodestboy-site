@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Goodest Boy Software &mdash; Custom software &amp; automation for small business</title>
+<meta name="description" content="Goodest Boy Software is a software company that builds custom software and automation for small businesses &mdash; plus cloud &amp; IT migration, AI-assisted tools, and the products we make. Reliable, friendly, no runaround.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f4; --surface:#ffffff; --surface-2:#f6f8fa;
+    --ink:#161e27; --muted:#5b6774; --line:#d7dee5;
+    --accent:#bf5a2a; --accent-ink:#ffffff;
+    --display:"Archivo",system-ui,sans-serif;
+    --body:"IBM Plex Sans",system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0d141b; --surface:#141e27; --surface-2:#1a2630;
+      --ink:#e8eef3; --muted:#92a2b1; --line:#243440;
+      --accent:#e07b45; --accent-ink:#190d05;
+    }
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0d141b; --surface:#141e27; --surface-2:#1a2630;
+    --ink:#e8eef3; --muted:#92a2b1; --line:#243440;
+    --accent:#e07b45; --accent-ink:#190d05;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;
+    -webkit-font-smoothing:antialiased;padding:0 20px}
+  .wrap{max-width:980px;margin:0 auto}
+  a{color:var(--accent)}
+  h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+  .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent);font-weight:600}
+  .mono{font-family:var(--mono)}
+
+  header.top{display:flex;align-items:center;justify-content:space-between;
+    padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
+  .brand{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
+  .brand .dot{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
+  .top nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:14.5px;margin-left:20px}
+  .top nav a:hover{color:var(--ink)}
+  .top nav a.active{color:var(--ink);font-weight:600}
+
+  .hero{padding:66px 0 40px;border-bottom:1px solid var(--line)}
+  .hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.02em;margin:16px 0 0;max-width:15ch}
+  .hero p.lead{font-size:clamp(16px,2.2vw,19px);color:var(--muted);max-width:60ch;margin:20px 0 0}
+  .trial-pill{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-family:var(--mono);
+    font-size:13px;font-weight:600;color:var(--accent);background:var(--surface);border:1px solid var(--line);
+    border-radius:999px;padding:7px 14px}
+  .trial-pill .d{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
+  .btn{font-family:var(--body);font-weight:600;font-size:15.5px;border-radius:10px;padding:14px 22px;
+    border:1px solid var(--accent);cursor:pointer;text-decoration:none;display:inline-block;transition:transform .05s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(23px,3.4vw,30px);font-weight:700;letter-spacing:-.01em}
+  .sec-head .eyebrow{margin-left:auto}
+
+  .svc{display:grid;grid-template-columns:54px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+  .svc:first-of-type{border-top:0}
+  .svc .num{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:16px;padding-top:3px}
+  .svc h3{font-size:18.5px;font-weight:700;margin-bottom:6px}
+  .svc h3 .lead-flag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent);border-radius:5px;padding:2px 8px;margin-left:10px;vertical-align:middle;font-weight:600}
+  .svc p{margin:0;color:var(--muted);max-width:66ch}
+
+  /* product cards */
+  .prod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .prod-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .1s ease,transform .05s ease}
+  a.prod-card:hover{border-color:var(--accent)}
+  a.prod-card:active{transform:translateY(1px)}
+  .prod-card .status{align-self:flex-start;font-family:var(--mono);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;border-radius:999px;padding:4px 11px;border:1px solid var(--line);color:var(--muted);margin-bottom:14px}
+  .prod-card .status.on{color:var(--accent-ink);background:var(--accent);border-color:var(--accent)}
+  .prod-card h3{font-size:20px;font-weight:700;margin:0 0 6px}
+  .prod-card p{margin:0;color:var(--muted);font-size:15px}
+  .prod-card .go{margin-top:16px;font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent)}
+  .prod-card.soon{opacity:.72}
+
+  .why{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 32px}
+  @media(max-width:620px){.why{grid-template-columns:1fr}}
+  .why .item{padding-left:18px;border-left:3px solid var(--accent)}
+  .why .item h3{font-size:16.5px;font-weight:700;margin:0 0 4px}
+  .why .item p{margin:0;color:var(--muted);font-size:15px}
+
+  .contact-cta{color:var(--muted);max-width:52ch}
+  .email-line{font-family:var(--mono);font-size:15px;margin-top:16px;word-break:break-all}
+
+  footer{padding:34px 0 70px;color:var(--muted);font-size:14px}
+  footer .mono{color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="index.html"><span class="dot"></span>Goodest Boy Software</a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="products.html">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="eyebrow">Custom software &amp; automation</span>
+    <h1>Custom software that earns its keep.</h1>
+    <p class="lead">Goodest Boy Software is a small software company that builds the custom tools and automations businesses actually need &mdash; done right, explained in plain English, no runaround. Need the cloud, IT, or AI side handled too? We do that, and we build our own products.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:nathan@goodestboysoftware.com?subject=Project%20inquiry">Start a project</a>
+      <a class="btn ghost" href="#services">See what we do</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <div class="sec-head"><h2>What we do</h2><span class="eyebrow">Software, built right</span></div>
+
+    <div class="svc"><div class="num">01</div><div>
+      <h3>Custom Software &amp; Automation<span class="lead-flag">Our core work</span></h3>
+      <p>Tailored apps, tools, and scripts built around how you already work &mdash; and automations that take the repetitive busywork off your plate. The right custom tool can save hours every week and pay for itself fast. This is where we shine.</p>
+    </div></div>
+
+    <div class="svc"><div class="num">02</div><div>
+      <h3>Cloud &amp; IT Migration</h3>
+      <p>Move to the cloud without the headaches &mdash; AWS WorkSpaces, Windows migrations, backups, and setups that just work, handled end to end.</p>
+    </div></div>
+
+    <div class="svc"><div class="num">03</div><div>
+      <h3>AI-Assisted Tools</h3>
+      <p>Put AI to work on the boring parts &mdash; smart assistants, document handling, and workflows that save real time without the hype.</p>
+    </div></div>
+
+    <div class="svc"><div class="num">04</div><div>
+      <h3>Small-Business Software</h3>
+      <p>Quoting, scheduling, inventory, reporting &mdash; the everyday software your business runs on, set up and supported by someone who picks up the phone.</p>
+    </div></div>
+  </section>
+
+  <section id="products">
+    <div class="sec-head"><h2>Products we make</h2><span class="eyebrow">Software we sell</span></div>
+    <div class="prod-grid">
+      <a class="prod-card" href="area-master/index.html">
+        <span class="status on">Available</span>
+        <h3>Area Master</h3>
+        <p>A Windows measuring app for painters &mdash; walls, ceilings, trim, and a gallons estimate, quote-ready in about a minute.</p>
+        <span class="go">View Area Master &rarr;</span>
+      </a>
+      <div class="prod-card soon">
+        <span class="status">In development</span>
+        <h3>More on the way</h3>
+        <p>We&rsquo;re building more field and small-business tools. Want to be first to hear? Drop us a line.</p>
+        <span class="go"><a href="mailto:nathan@goodestboysoftware.com?subject=Product%20updates">Get on the list &rarr;</a></span>
+      </div>
+    </div>
+    <p style="margin-top:22px"><a class="btn ghost" href="products.html">See all products</a></p>
+  </section>
+
+  <section id="proof">
+    <div class="sec-head"><h2>Built in-house. All of it.</h2><span class="eyebrow">The proof behind the pitch</span></div>
+    <p class="contact-cta" style="max-width:62ch">Everything you see here, we built ourselves, end to end &mdash; our shipping products like Area Master, the software behind our own tools, and this very website. No outside agencies, no outsourced development, and no third-party services bolted on (even the product trial forms are fully self-contained). When you hire us for custom software, you&rsquo;re hiring a team that actually ships real, self-contained products &mdash; not one that resells someone else&rsquo;s work.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:nathan@goodestboysoftware.com?subject=Custom%20software%20project">Hire us for custom software</a>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="sec-head"><h2>Why Goodest Boy Software</h2></div>
+    <div class="why">
+      <div class="item"><h3>Straight answers</h3><p>Fair, fixed quotes and plain-English updates &mdash; you always know what you&rsquo;re getting and what it costs.</p></div>
+      <div class="item"><h3>Real human support</h3><p>You talk to the person building your software, not a ticket number in a queue.</p></div>
+      <div class="item"><h3>Built to last</h3><p>Solid, modern, maintainable tech &mdash; software that keeps earning its keep long after it ships.</p></div>
+      <div class="item"><h3>Business first, tech second</h3><p>We learn how your work actually works, then build the tool to fit it &mdash; not the other way around.</p></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head"><h2>Let&rsquo;s build something good.</h2></div>
+    <p class="contact-cta">Tell us what&rsquo;s slowing your business down. We&rsquo;ll tell you straight whether software can fix it &mdash; and what it&rsquo;d cost.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="mailto:nathan@goodestboysoftware.com?subject=Project%20inquiry">Email us about your project</a>
+    </div>
+    <p class="email-line"><a href="mailto:nathan@goodestboysoftware.com">nathan@goodestboysoftware.com</a></p>
+  </section>
+
+  <footer>
+    <strong class="mono">Goodest Boy Software</strong> &mdash; a DBA of Goodest Boy Transport LLC, Michigan.<br>
+    &copy; <span id="yr"></span> &middot; <a href="mailto:nathan@goodestboysoftware.com">nathan@goodestboysoftware.com</a>
+  </footer>
+
+</div>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
