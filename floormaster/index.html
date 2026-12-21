@@ -275,6 +275,14 @@
             <input id="f-email" name="email" type="email" required>
           </div>
         </div>
+        <label for="f-platform">Which Windows are you on? <span class="req">*</span></label>
+        <select id="f-platform" name="platform" required>
+          <option value="">Select&hellip;</option>
+          <option value="x64">Windows PC or laptop (Intel / AMD)</option>
+          <option value="arm64">Windows tablet or laptop with an ARM chip (Snapdragon, Surface Pro X / 11)</option>
+          <option value="unsure">Not sure</option>
+        </select>
+        <p class="form-note" style="margin-top:6px">Settings &gt; System &gt; About &gt; System type shows x64-based or ARM-based.</p>
         <div class="row2">
           <div>
             <label for="f-phone">Phone</label>
@@ -322,13 +330,14 @@
   form.addEventListener('submit', async function(ev){
     ev.preventDefault();
     if($('f-website').value){ flash('Thanks \u2014 we got your request. I\u2019ll be in touch shortly.',true); form.reset(); return; }
-    var name=cap($('f-name').value,200), email=cap($('f-email').value,200);
+    var name=cap($('f-name').value,200), email=cap($('f-email').value,200), platform=($('f-platform').value||'').trim();
     if(!name || !validEmail(email)){ flash('Please enter your name and a valid email address.',false); return; }
+    if(!platform){ flash('Please pick which Windows you use.',false); return; }
     var company=cap($('f-company').value,200), phone=cap($('f-phone').value,200);
     var seats=($('f-seats').value||'').trim(), trade=cap($('f-trade').value,200), note=cap($('f-note').value,2000);
     var extra=[]; if(seats) extra.push('Seats: '+seats); if(trade) extra.push('Trade: '+trade);
     var fullNote=cap((extra.length ? extra.join(' | ')+(note ? ('\n'+note) : '') : note),2000);
-    var data={ product:PRODUCT, name:name, company:company, email:email, phone:phone, note:fullNote, website:'' };
+    var data={ product:PRODUCT, name:name, company:company, email:email, phone:phone, platform:platform, note:fullNote, website:'' };
     var btn=$('submitBtn'); var orig=btn.textContent; btn.disabled=true; btn.textContent='Sending\u2026'; flash('Sending\u2026',true);
     try{
       var r=await fetch(POST_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
