@@ -333,7 +333,7 @@
     try{
       var r=await fetch(POST_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
       var j=await r.json();
-      if(j && j.ok){ flash('Thanks \u2014 we got your request. I\u2019ll be in touch shortly.',true); form.reset(); }
+      if(j && j.ok){ flash('Thanks \u2014 we got your request. I\u2019ll be in touch shortly.',true); form.reset(); btn.textContent='Sent \u2713'; }
       else { flash((j&&j.error) ? j.error : 'Something went wrong sending that.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig; }
     }catch(err){
       flash('Couldn\u2019t reach the server.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig;
