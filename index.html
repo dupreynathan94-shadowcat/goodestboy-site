@@ -53,9 +53,12 @@
     padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:10px}
   .brand{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
   .brand .dot{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
+  .top nav{display:flex;align-items:center}
   .top nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:14.5px;margin-left:20px}
   .top nav a:hover{color:var(--ink)}
   .top nav a.active{color:var(--ink);font-weight:600}
+  .langsel{font-family:var(--mono);font-size:13px;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin-left:20px;cursor:pointer}
 
   .hero{padding:66px 0 40px;border-bottom:1px solid var(--line)}
   .hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.02em;margin:16px 0 0;max-width:15ch}
@@ -116,98 +119,100 @@
   <header class="top">
     <a class="brand" href="index.html"><span class="dot"></span>Goodest Boy Software</a>
     <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="products.html">Products</a>
-      <a href="#contact">Contact</a>
+      <a href="index.html" class="active" data-i18n="nav.home">Home</a>
+      <a href="products.html" data-i18n="nav.products">Products</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+      <select id="gbs-lang" class="langsel" aria-label="Language / Idioma"><option value="en">English</option><option value="es">Espa&ntilde;ol</option></select>
     </nav>
   </header>
 
   <div class="hero">
-    <span class="eyebrow">Custom software &amp; automation</span>
-    <h1>Custom software that earns its keep.</h1>
-    <p class="lead">Goodest Boy Software is a small software company that builds the custom tools and automations businesses actually need &mdash; done right, explained in plain English, no runaround. Need the cloud, IT, or AI side handled too? We do that, and we build our own products.</p>
+    <span class="eyebrow" data-i18n="hero.eyebrow">Custom software &amp; automation</span>
+    <h1 data-i18n="hero.h1">Custom software that earns its keep.</h1>
+    <p class="lead" data-i18n="hero.lead">Goodest Boy Software is a small software company that builds the custom tools and automations businesses actually need &mdash; done right, explained in plain English, no runaround. Need the cloud, IT, or AI side handled too? We do that, and we build our own products.</p>
     <div class="cta-row">
-      <a class="btn primary" href="mailto:nate@goodestboysoftware.com?subject=Project%20inquiry">Start a project</a>
-      <a class="btn ghost" href="#services">See what we do</a>
+      <a class="btn primary" href="mailto:nate@goodestboysoftware.com?subject=Project%20inquiry" data-i18n="hero.cta1">Start a project</a>
+      <a class="btn ghost" href="#services" data-i18n="hero.cta2">See what we do</a>
     </div>
   </div>
 
   <section id="services">
-    <div class="sec-head"><h2>What we do</h2><span class="eyebrow">Software, built right</span></div>
+    <div class="sec-head"><h2 data-i18n="services.h2">What we do</h2><span class="eyebrow" data-i18n="services.eyebrow">Software, built right</span></div>
 
     <div class="svc"><div class="num">01</div><div>
-      <h3>Custom Software &amp; Automation<span class="lead-flag">Our core work</span></h3>
-      <p>Tailored apps, tools, and scripts built around how you already work &mdash; and automations that take the repetitive busywork off your plate. The right custom tool can save hours every week and pay for itself fast. This is where we shine.</p>
+      <h3 data-i18n="svc1.h3">Custom Software &amp; Automation<span class="lead-flag">Our core work</span></h3>
+      <p data-i18n="svc1.p">Tailored apps, tools, and scripts built around how you already work &mdash; and automations that take the repetitive busywork off your plate. The right custom tool can save hours every week and pay for itself fast. This is where we shine.</p>
     </div></div>
 
     <div class="svc"><div class="num">02</div><div>
-      <h3>Cloud &amp; IT Migration</h3>
-      <p>Move to the cloud without the headaches &mdash; AWS WorkSpaces, Windows migrations, backups, and setups that just work, handled end to end.</p>
+      <h3 data-i18n="svc2.h3">Cloud &amp; IT Migration</h3>
+      <p data-i18n="svc2.p">Move to the cloud without the headaches &mdash; AWS WorkSpaces, Windows migrations, backups, and setups that just work, handled end to end.</p>
     </div></div>
 
     <div class="svc"><div class="num">03</div><div>
-      <h3>AI-Assisted Tools</h3>
-      <p>Put AI to work on the boring parts &mdash; smart assistants, document handling, and workflows that save real time without the hype.</p>
+      <h3 data-i18n="svc3.h3">AI-Assisted Tools</h3>
+      <p data-i18n="svc3.p">Put AI to work on the boring parts &mdash; smart assistants, document handling, and workflows that save real time without the hype.</p>
     </div></div>
 
     <div class="svc"><div class="num">04</div><div>
-      <h3>Small-Business Software</h3>
-      <p>Quoting, scheduling, inventory, reporting &mdash; the everyday software your business runs on, set up and supported by someone who picks up the phone.</p>
+      <h3 data-i18n="svc4.h3">Small-Business Software</h3>
+      <p data-i18n="svc4.p">Quoting, scheduling, inventory, reporting &mdash; the everyday software your business runs on, set up and supported by someone who picks up the phone.</p>
     </div></div>
   </section>
 
   <section id="products">
-    <div class="sec-head"><h2>Products we make</h2><span class="eyebrow">Software we sell</span></div>
+    <div class="sec-head"><h2 data-i18n="products.h2">Products we make</h2><span class="eyebrow" data-i18n="products.eyebrow">Software we sell</span></div>
     <div class="prod-grid">
       <a class="prod-card" href="area-master/index.html">
-        <span class="status on">Available</span>
+        <span class="status on" data-i18n="status.available">Available</span>
         <h3>Area Master</h3>
-        <p>A Windows measuring app for painters &mdash; walls, ceilings, trim, and a gallons estimate, quote-ready in about a minute.</p>
-        <span class="go">View Area Master &rarr;</span>
+        <p data-i18n="prod.am.p">A Windows measuring app for painters &mdash; walls, ceilings, trim, and a gallons estimate, quote-ready in about a minute.</p>
+        <span class="go" data-i18n="prod.am.go">View Area Master &rarr;</span>
       </a>
       <div class="prod-card soon">
-        <span class="status">In development</span>
-        <h3>More on the way</h3>
-        <p>We&rsquo;re building more field and small-business tools. Want to be first to hear? Drop us a line.</p>
-        <span class="go"><a href="mailto:nate@goodestboysoftware.com?subject=Product%20updates">Get on the list &rarr;</a></span>
+        <span class="status" data-i18n="status.dev">In development</span>
+        <h3 data-i18n="prod.soon.h3">More on the way</h3>
+        <p data-i18n="prod.soon.p">We&rsquo;re building more field and small-business tools. Want to be first to hear? Drop us a line.</p>
+        <span class="go"><a href="mailto:nate@goodestboysoftware.com?subject=Product%20updates" data-i18n="prod.soon.go">Get on the list &rarr;</a></span>
       </div>
     </div>
-    <p style="margin-top:22px"><a class="btn ghost" href="products.html">See all products</a></p>
+    <p style="margin-top:22px"><a class="btn ghost" href="products.html" data-i18n="products.all">See all products</a></p>
   </section>
 
   <section id="proof">
-    <div class="sec-head"><h2>Built in-house. All of it.</h2><span class="eyebrow">The proof behind the pitch</span></div>
-    <p class="contact-cta" style="max-width:62ch">Everything you see here, we built ourselves, end to end &mdash; our shipping products like Area Master, the software behind our own tools, and this very website. No outside agencies and no outsourced development. When you hire us for custom software, you&rsquo;re hiring a team that actually ships real products &mdash; not one that resells someone else&rsquo;s work.</p>
+    <div class="sec-head"><h2 data-i18n="proof.h2">Built in-house. All of it.</h2><span class="eyebrow" data-i18n="proof.eyebrow">The proof behind the pitch</span></div>
+    <p class="contact-cta" style="max-width:62ch" data-i18n="proof.p">Everything you see here, we built ourselves, end to end &mdash; our shipping products like Area Master, the software behind our own tools, and this very website. No outside agencies and no outsourced development. When you hire us for custom software, you&rsquo;re hiring a team that actually ships real products &mdash; not one that resells someone else&rsquo;s work.</p>
     <div class="cta-row">
-      <a class="btn primary" href="mailto:nate@goodestboysoftware.com?subject=Custom%20software%20project">Hire us for custom software</a>
+      <a class="btn primary" href="mailto:nate@goodestboysoftware.com?subject=Custom%20software%20project" data-i18n="proof.cta">Hire us for custom software</a>
     </div>
   </section>
 
   <section id="why">
-    <div class="sec-head"><h2>Why Goodest Boy Software</h2></div>
+    <div class="sec-head"><h2 data-i18n="why.h2">Why Goodest Boy Software</h2></div>
     <div class="why">
-      <div class="item"><h3>Straight answers</h3><p>Fair, fixed quotes and plain-English updates &mdash; you always know what you&rsquo;re getting and what it costs.</p></div>
-      <div class="item"><h3>Real human support</h3><p>You talk to the person building your software, not a ticket number in a queue.</p></div>
-      <div class="item"><h3>Built to last</h3><p>Solid, modern, maintainable tech &mdash; software that keeps earning its keep long after it ships.</p></div>
-      <div class="item"><h3>Business first, tech second</h3><p>We learn how your work actually works, then build the tool to fit it &mdash; not the other way around.</p></div>
+      <div class="item"><h3 data-i18n="why1.h3">Straight answers</h3><p data-i18n="why1.p">Fair, fixed quotes and plain-English updates &mdash; you always know what you&rsquo;re getting and what it costs.</p></div>
+      <div class="item"><h3 data-i18n="why2.h3">Real human support</h3><p data-i18n="why2.p">You talk to the person building your software, not a ticket number in a queue.</p></div>
+      <div class="item"><h3 data-i18n="why3.h3">Built to last</h3><p data-i18n="why3.p">Solid, modern, maintainable tech &mdash; software that keeps earning its keep long after it ships.</p></div>
+      <div class="item"><h3 data-i18n="why4.h3">Business first, tech second</h3><p data-i18n="why4.p">We learn how your work actually works, then build the tool to fit it &mdash; not the other way around.</p></div>
     </div>
   </section>
 
   <section id="contact">
-    <div class="sec-head"><h2>Let&rsquo;s build something good.</h2></div>
-    <p class="contact-cta">Tell us what&rsquo;s slowing your business down. We&rsquo;ll tell you straight whether software can fix it &mdash; and what it&rsquo;d cost.</p>
+    <div class="sec-head"><h2 data-i18n="contact.h2">Let&rsquo;s build something good.</h2></div>
+    <p class="contact-cta" data-i18n="contact.p">Tell us what&rsquo;s slowing your business down. We&rsquo;ll tell you straight whether software can fix it &mdash; and what it&rsquo;d cost.</p>
     <div class="cta-row">
-      <a class="btn primary" href="mailto:nate@goodestboysoftware.com?subject=Project%20inquiry">Email us about your project</a>
+      <a class="btn primary" href="mailto:nate@goodestboysoftware.com?subject=Project%20inquiry" data-i18n="contact.cta">Email us about your project</a>
     </div>
     <p class="email-line"><a href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a></p>
   </section>
 
   <footer>
-    <strong class="mono">Goodest Boy Software</strong> &mdash; a DBA of Goodest Boy Transport LLC, Michigan.<br>
+    <strong class="mono">Goodest Boy Software</strong> <span data-i18n="footer.tag">&mdash; a DBA of Goodest Boy Transport LLC, Michigan.</span><br>
     &copy; <span id="yr"></span> &middot; <a href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a>
   </footer>
 
 </div>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="/i18n.js" defer></script>
 </body>
 </html>
