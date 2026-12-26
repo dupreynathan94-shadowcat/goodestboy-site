@@ -56,8 +56,11 @@
   .brand{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
   .brand .dot{width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block}
   .brand .by{font-family:var(--body);font-weight:500;font-size:12.5px;color:var(--muted);margin-left:4px}
+  .top nav{display:flex;align-items:center;flex-wrap:wrap}
   .top nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:14.5px;margin-left:20px}
   .top nav a:hover{color:var(--ink)}
+  .langsel{font-family:var(--mono);font-size:13px;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin-left:20px;cursor:pointer}
 
   .hero{padding:66px 0 40px;border-bottom:1px solid var(--line)}
   .hero h1{font-size:clamp(34px,6vw,56px);font-weight:800;letter-spacing:-.02em;margin:16px 0 0;max-width:15ch}
@@ -148,176 +151,177 @@
 <div class="wrap">
 
   <header class="top">
-    <div class="brand"><span class="dot"></span>Area Master<span class="by">by Goodest Boy Software</span></div>
+    <div class="brand"><span class="dot"></span>Area Master<span class="by" data-i18n="am.by">by Goodest Boy Software</span></div>
     <nav>
-      <a href="../index.html">Home</a>
-      <a href="../products.html">Products</a>
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#trial">Free trial</a>
+      <a href="../index.html" data-i18n="nav.home">Home</a>
+      <a href="../products.html" data-i18n="nav.products">Products</a>
+      <a href="#features" data-i18n="am.nav.features">Features</a>
+      <a href="#pricing" data-i18n="am.nav.pricing">Pricing</a>
+      <a href="#trial" data-i18n="am.nav.trial">Free trial</a>
+      <select id="gbs-lang" class="langsel" aria-label="Language / Idioma"><option value="en">English</option><option value="es">Espa&ntilde;ol</option></select>
     </nav>
   </header>
 
   <div class="hero">
-    <span class="eyebrow">Measure once. Quote with confidence.</span>
-    <h1>Walls. Ceilings. Trim. Measured right.</h1>
-    <p class="lead">Area Master is a Windows measuring app built for <strong>painters</strong>. Draw the room and get wall and ceiling square footage, trim footage, and a gallons estimate &mdash; the numbers you quote from. No more paper sketches, re-measures, or math on the truck hood.</p>
-    <p class="lead" style="font-size:14px;margin-top:10px;color:var(--muted)">Runs on <strong>Windows 10 and 11, including Windows ARM tablets</strong> &mdash; the only platforms it supports today.</p>
-    <div class="trial-pill"><span class="d"></span>30-day free trial &mdash; no card, no obligation</div>
+    <span class="eyebrow" data-i18n="am.hero.eyebrow">Measure once. Quote with confidence.</span>
+    <h1 data-i18n="am.hero.h1">Walls. Ceilings. Trim. Measured right.</h1>
+    <p class="lead" data-i18n="am.hero.lead">Area Master is a Windows measuring app built for <strong>painters</strong>. Draw the room and get wall and ceiling square footage, trim footage, and a gallons estimate &mdash; the numbers you quote from. No more paper sketches, re-measures, or math on the truck hood.</p>
+    <p class="lead" style="font-size:14px;margin-top:10px;color:var(--muted)" data-i18n="am.hero.plat">Runs on <strong>Windows 10 and 11, including Windows ARM tablets</strong> &mdash; the only platforms it supports today.</p>
+    <div class="trial-pill"><span class="d"></span><span data-i18n="am.hero.pill">30-day free trial &mdash; no card, no obligation</span></div>
     <div class="cta-row">
-      <a class="btn primary" href="#trial">Start your free trial</a>
-      <a class="btn ghost" href="#features">See what it does</a>
+      <a class="btn primary" href="#trial" data-i18n="am.hero.cta1">Start your free trial</a>
+      <a class="btn ghost" href="#features" data-i18n="am.hero.cta2">See what it does</a>
     </div>
   </div>
 
   <section id="demo">
-    <div class="sec-head"><h2>See it in action</h2><span class="eyebrow">53-second ad</span></div>
+    <div class="sec-head"><h2 data-i18n="am.demo.h2">See it in action</h2><span class="eyebrow" data-i18n="am.demo.eyebrow">53-second ad</span></div>
     <div class="media-video">
       <video controls preload="metadata" poster="AreaMaster-ad-poster.png" src="AreaMaster-ad.mp4"></video>
-      <p class="media-cap">Draw the room, see it in 3D, and get walls by color, ceilings, trim, and gallons &mdash; all in about a minute. &nbsp;<a href="https://youtu.be/tLWooUaQkqc" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></p>
+      <p class="media-cap" data-i18n="am.demo.cap">Draw the room, see it in 3D, and get walls by color, ceilings, trim, and gallons &mdash; all in about a minute. &nbsp;<a href="https://youtu.be/tLWooUaQkqc" target="_blank" rel="noopener">Watch on YouTube &#8599;</a></p>
     </div>
   </section>
 
   <section id="features">
-    <div class="sec-head"><h2>What it does</h2><span class="eyebrow">Built for painters</span></div>
+    <div class="sec-head"><h2 data-i18n="am.feat.h2">What it does</h2><span class="eyebrow" data-i18n="am.feat.eyebrow">Built for painters</span></div>
 
     <div class="svc"><div class="num">01</div><div>
-      <h3>Draw the room to size</h3>
-      <p>Lay out the room to measured sizes, with doors set by height and casing. Set the ceiling height and note the trim as you go.</p>
+      <h3 data-i18n="am.f1.h3">Draw the room to size</h3>
+      <p data-i18n="am.f1.p">Lay out the room to measured sizes, with doors set by height and casing. Set the ceiling height and note the trim as you go.</p>
     </div></div>
 
     <div class="svc"><div class="num">02</div><div>
-      <h3>Ceilings, flat or vaulted</h3>
-      <p>Enter one height per wall and Area Master works out the slopes and the gable peaks &mdash; so a vaulted ceiling measures as fast as a flat one.</p>
+      <h3 data-i18n="am.f2.h3">Ceilings, flat or vaulted</h3>
+      <p data-i18n="am.f2.p">Enter one height per wall and Area Master works out the slopes and the gable peaks &mdash; so a vaulted ceiling measures as fast as a flat one.</p>
     </div></div>
 
     <div class="svc"><div class="num">03</div><div>
-      <h3>Trim, totalled on its own</h3>
-      <p>Base, crown, and chair rail per wall, plus door casing and window trim &mdash; kept as its own total, separate from wall area, so trim never gets buried in the square footage.</p>
+      <h3 data-i18n="am.f3.h3">Trim, totalled on its own</h3>
+      <p data-i18n="am.f3.p">Base, crown, and chair rail per wall, plus door casing and window trim &mdash; kept as its own total, separate from wall area, so trim never gets buried in the square footage.</p>
     </div></div>
 
     <div class="svc"><div class="num">04</div><div>
-      <h3>A color for every wall</h3>
-      <p>Set a color &mdash; swatch code or name &mdash; per wall, per room, or for the whole job, so the quote breaks out exactly what goes where.</p>
+      <h3 data-i18n="am.f4.h3">A color for every wall</h3>
+      <p data-i18n="am.f4.p">Set a color &mdash; swatch code or name &mdash; per wall, per room, or for the whole job, so the quote breaks out exactly what goes where.</p>
     </div></div>
 
     <div class="svc"><div class="num">05</div><div>
-      <h3>See it in 3D</h3>
-      <p>Pick a wall, give it a color, and add the windows and doors. Every opening comes off the wall square footage automatically &mdash; no subtracting by hand.</p>
+      <h3 data-i18n="am.f5.h3">See it in 3D</h3>
+      <p data-i18n="am.f5.p">Pick a wall, give it a color, and add the windows and doors. Every opening comes off the wall square footage automatically &mdash; no subtracting by hand.</p>
     </div></div>
 
     <div class="svc"><div class="num">06</div><div>
-      <h3>The numbers that matter</h3>
-      <p>Walls by color, ceilings, trim as its own total, and a gallons estimate &mdash; figured at 350 sq ft per gallon, per coat. Everything you need drops straight into a quote.</p>
+      <h3 data-i18n="am.f6.h3">The numbers that matter</h3>
+      <p data-i18n="am.f6.p">Walls by color, ceilings, trim as its own total, and a gallons estimate &mdash; figured at 350 sq ft per gallon, per coat. Everything you need drops straight into a quote.</p>
     </div></div>
   </section>
 
   <section id="trial">
-    <div class="sec-head"><h2>Try it free for 30 days</h2><span class="eyebrow">No card required</span></div>
+    <div class="sec-head"><h2 data-i18n="am.trial.h2">Try it free for 30 days</h2><span class="eyebrow" data-i18n="am.trial.eyebrow">No card required</span></div>
     <div class="steps">
-      <div class="step"><div class="k">STEP 1</div><h3>Start free</h3><p>Get the full program for 30 days. No credit card, no obligation &mdash; just put it to work.</p></div>
-      <div class="step"><div class="k">STEP 2</div><h3>Run it on real jobs</h3><p>Measure your actual work with your actual crew, so you know it fits your shop before you spend a dime.</p></div>
-      <div class="step"><div class="k">STEP 3</div><h3>Keep it &mdash; or don&rsquo;t</h3><p>If it earns its keep, pick a plan below. If it&rsquo;s not useful to you, walk away and pay nothing.</p></div>
+      <div class="step"><div class="k" data-i18n="am.s1.k">STEP 1</div><h3 data-i18n="am.s1.h3">Start free</h3><p data-i18n="am.s1.p">Get the full program for 30 days. No credit card, no obligation &mdash; just put it to work.</p></div>
+      <div class="step"><div class="k" data-i18n="am.s2.k">STEP 2</div><h3 data-i18n="am.s2.h3">Run it on real jobs</h3><p data-i18n="am.s2.p">Measure your actual work with your actual crew, so you know it fits your shop before you spend a dime.</p></div>
+      <div class="step"><div class="k" data-i18n="am.s3.k">STEP 3</div><h3 data-i18n="am.s3.h3">Keep it &mdash; or don&rsquo;t</h3><p data-i18n="am.s3.p">If it earns its keep, pick a plan below. If it&rsquo;s not useful to you, walk away and pay nothing.</p></div>
     </div>
   </section>
 
   <section id="pricing">
-    <div class="sec-head"><h2>Pricing</h2><span class="eyebrow">Per estimator seat &middot; billed monthly</span></div>
+    <div class="sec-head"><h2 data-i18n="am.pricing.h2">Pricing</h2><span class="eyebrow" data-i18n="am.pricing.eyebrow">Per estimator seat &middot; billed monthly</span></div>
     <div class="tiers">
       <div class="tier">
-        <div class="size">1 seat</div>
-        <h3>Solo estimator</h3>
-        <div class="price">$99<span> / mo</span></div>
-        <p class="sub">For the owner or lead who writes the estimates.</p>
-        <p class="flag">One seat covers one person writing quotes &mdash; your crew doesn&rsquo;t need one.</p>
+        <div class="size" data-i18n="am.t1.size">1 seat</div>
+        <h3 data-i18n="am.t1.h3">Solo estimator</h3>
+        <div class="price">$99<span data-i18n="am.permo"> / mo</span></div>
+        <p class="sub" data-i18n="am.t1.sub">For the owner or lead who writes the estimates.</p>
+        <p class="flag" data-i18n="am.t1.flag">One seat covers one person writing quotes &mdash; your crew doesn&rsquo;t need one.</p>
       </div>
       <div class="tier feature">
-        <div class="size">2&ndash;4 seats</div>
-        <h3>Small shop</h3>
-        <div class="price">$89<span> / seat / mo</span></div>
-        <p class="sub">A better rate once a second estimator comes on.</p>
-        <p class="flag">Where most painting shops land &mdash; one or two people writing quotes.</p>
+        <div class="size" data-i18n="am.t2.size">2&ndash;4 seats</div>
+        <h3 data-i18n="am.t2.h3">Small shop</h3>
+        <div class="price">$89<span data-i18n="am.perseatmo"> / seat / mo</span></div>
+        <p class="sub" data-i18n="am.t2.sub">A better rate once a second estimator comes on.</p>
+        <p class="flag" data-i18n="am.t2.flag">Where most painting shops land &mdash; one or two people writing quotes.</p>
       </div>
       <div class="tier">
-        <div class="size">5+ seats</div>
-        <h3>Bigger shop</h3>
-        <div class="price">$75<span> / seat / mo</span></div>
-        <p class="sub">Best per-seat rate when several people estimate.</p>
-        <p class="flag">The more estimators you add, the less each seat costs.</p>
+        <div class="size" data-i18n="am.t3.size">5+ seats</div>
+        <h3 data-i18n="am.t3.h3">Bigger shop</h3>
+        <div class="price">$75<span data-i18n="am.perseatmo"> / seat / mo</span></div>
+        <p class="sub" data-i18n="am.t3.sub">Best per-seat rate when several people estimate.</p>
+        <p class="flag" data-i18n="am.t3.flag">The more estimators you add, the less each seat costs.</p>
       </div>
     </div>
-    <p class="price-note">Every plan starts with a <strong>30-day free trial &mdash; no card</strong>. You pay <strong>per estimator seat</strong> &mdash; only the people who actually write estimates need one, not your whole crew &mdash; so most shops need just one or two. Cancel anytime.</p>
+    <p class="price-note" data-i18n="am.pricing.note">Every plan starts with a <strong>30-day free trial &mdash; no card</strong>. You pay <strong>per estimator seat</strong> &mdash; only the people who actually write estimates need one, not your whole crew &mdash; so most shops need just one or two. Cancel anytime.</p>
   </section>
 
   <section id="why">
-    <div class="sec-head"><h2>Why Area Master</h2></div>
+    <div class="sec-head"><h2 data-i18n="am.why.h2">Why Area Master</h2></div>
     <div class="why">
-      <div class="item"><h3>Built by a contractor</h3><p>Made by someone who works the trades for a living &mdash; it works the way the field actually works, not how an office thinks it should.</p></div>
-      <div class="item"><h3>Covers the paint job</h3><p>Walls by color, ceilings, trim, and a gallons estimate &mdash; all in one place, the way painters actually bid.</p></div>
-      <div class="item"><h3>Try before you pay</h3><p>A full month free, no card. If it doesn&rsquo;t fit your shop, you owe nothing.</p></div>
-      <div class="item"><h3>Fair pricing</h3><p>Pay per estimator seat &mdash; only the people who write quotes need one, not your whole crew. Most shops need just one or two.</p></div>
+      <div class="item"><h3 data-i18n="am.w1.h3">Built by a contractor</h3><p data-i18n="am.w1.p">Made by someone who works the trades for a living &mdash; it works the way the field actually works, not how an office thinks it should.</p></div>
+      <div class="item"><h3 data-i18n="am.w2.h3">Covers the paint job</h3><p data-i18n="am.w2.p">Walls by color, ceilings, trim, and a gallons estimate &mdash; all in one place, the way painters actually bid.</p></div>
+      <div class="item"><h3 data-i18n="am.w3.h3">Try before you pay</h3><p data-i18n="am.w3.p">A full month free, no card. If it doesn&rsquo;t fit your shop, you owe nothing.</p></div>
+      <div class="item"><h3 data-i18n="am.w4.h3">Fair pricing</h3><p data-i18n="am.w4.p">Pay per estimator seat &mdash; only the people who write quotes need one, not your whole crew. Most shops need just one or two.</p></div>
     </div>
   </section>
 
   <section id="start">
-    <div class="sec-head"><h2>Start your free trial</h2></div>
+    <div class="sec-head"><h2 data-i18n="am.start.h2">Start your free trial</h2></div>
     <div class="consult">
       <div class="pitch">
-        <p>Tell me about your shop and I&rsquo;ll get you set up with your 30-day free trial. No card, no obligation &mdash; just try it on real jobs and see if it fits.</p>
-        <p class="email-line">Or email directly:<br><a id="addrLink" href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a></p>
+        <p data-i18n="am.start.pitch">Tell me about your shop and I&rsquo;ll get you set up with your 30-day free trial. No card, no obligation &mdash; just try it on real jobs and see if it fits.</p>
+        <p class="email-line"><span data-i18n="am.start.or">Or email directly:</span><br><a id="addrLink" href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a></p>
       </div>
       <form id="trial-form" class="card" autocomplete="on" novalidate>
         <div aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden"><label>Leave this empty<input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <label class="first" for="f-name">Your name <span class="req">*</span></label>
+        <label class="first" for="f-name"><span data-i18n="am.f.name">Your name</span> <span class="req">*</span></label>
         <input id="f-name" name="name" type="text" required>
         <div class="row2">
           <div>
-            <label for="f-company">Company</label>
+            <label for="f-company" data-i18n="am.f.company">Company</label>
             <input id="f-company" name="company" type="text">
           </div>
           <div>
-            <label for="f-email">Email <span class="req">*</span></label>
+            <label for="f-email"><span data-i18n="am.f.email">Email</span> <span class="req">*</span></label>
             <input id="f-email" name="email" type="email" required>
           </div>
         </div>
-        <label for="f-platform">Which Windows are you on? <span class="req">*</span></label>
+        <label for="f-platform"><span data-i18n="am.f.platform">Which Windows are you on?</span> <span class="req">*</span></label>
         <select id="f-platform" name="platform" required>
-          <option value="">Select&hellip;</option>
-          <option value="x64">Windows PC or laptop (Intel / AMD)</option>
-          <option value="arm64">Windows tablet or laptop with an ARM chip (Snapdragon, Surface Pro X / 11)</option>
-          <option value="unsure">Not sure</option>
+          <option value="" data-i18n="am.f.select">Select&hellip;</option>
+          <option value="x64" data-i18n="am.opt.x64">Windows PC or laptop (Intel / AMD)</option>
+          <option value="arm64" data-i18n="am.opt.arm64">Windows tablet or laptop with an ARM chip (Snapdragon, Surface Pro X / 11)</option>
+          <option value="unsure" data-i18n="am.opt.unsure">Not sure</option>
         </select>
-        <p class="form-note" style="margin-top:6px">Settings &gt; System &gt; About &gt; System type shows x64-based or ARM-based.</p>
+        <p class="form-note" style="margin-top:6px" data-i18n="am.f.platnote">Settings &gt; System &gt; About &gt; System type shows x64-based or ARM-based.</p>
         <div class="row2">
           <div>
-            <label for="f-phone">Phone</label>
+            <label for="f-phone" data-i18n="am.f.phone">Phone</label>
             <input id="f-phone" name="phone" type="tel">
           </div>
           <div>
-            <label for="f-seats">How many write estimates?</label>
+            <label for="f-seats" data-i18n="am.f.seats">How many write estimates?</label>
             <select id="f-seats" name="seats">
-              <option value="">Select&hellip;</option>
-              <option>1 seat</option>
-              <option>2&ndash;4 seats</option>
-              <option>5+ seats</option>
+              <option value="" data-i18n="am.f.select">Select&hellip;</option>
+              <option data-i18n="am.seat.1">1 seat</option>
+              <option data-i18n="am.seat.24">2&ndash;4 seats</option>
+              <option data-i18n="am.seat.5">5+ seats</option>
             </select>
           </div>
         </div>
-        <label for="f-trade">Your trade</label>
-        <input id="f-trade" name="trade" type="text" placeholder="e.g. interior, exterior, commercial">
-        <label for="f-note">Anything else? (optional)</label>
-        <textarea id="f-note" name="note" placeholder="Tell me about your shop or what you want to measure."></textarea>
+        <label for="f-trade" data-i18n="am.f.trade">Your trade</label>
+        <input id="f-trade" name="trade" type="text" data-i18n-ph="am.f.trade.ph" placeholder="e.g. interior, exterior, commercial">
+        <label for="f-note" data-i18n="am.f.note">Anything else? (optional)</label>
+        <textarea id="f-note" name="note" data-i18n-ph="am.f.note.ph" placeholder="Tell me about your shop or what you want to measure."></textarea>
         <div class="form-actions">
-          <button id="submitBtn" type="submit" class="btn primary">Request my free trial</button>
+          <button id="submitBtn" type="submit" class="btn primary" data-i18n="am.f.submit">Request my free trial</button>
         </div>
         <p id="formMsg" hidden></p>
-        <p id="mailFallback" class="form-note" hidden>Couldn&rsquo;t send that automatically &mdash; please email <a href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a> and I&rsquo;ll get you set up.</p>
+        <p id="mailFallback" class="form-note" hidden data-i18n="am.f.fallback">Couldn&rsquo;t send that automatically &mdash; please email <a href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a> and I&rsquo;ll get you set up.</p>
       </form>
     </div>
   </section>
 
   <footer>
-    <strong class="mono">Area Master</strong> &mdash; a product of <strong class="mono">Goodest Boy Software</strong>, a DBA of Goodest Boy Transport LLC, Michigan.<br>
+    <strong class="mono">Area Master</strong> <span data-i18n="am.footer">&mdash; a product of <strong class="mono">Goodest Boy Software</strong>, a DBA of Goodest Boy Transport LLC, Michigan.</span><br>
     nate@goodestboysoftware.com
   </footer>
 
@@ -328,32 +332,34 @@
   var POST_URL='https://script.google.com/macros/s/AKfycbwjVc86Lg6rQi1v65kZXhdPX-AV1mNY1UAm-B6B8mzxQ-QfpI3nLB1fodkTPaE5onjF/exec';
   var PRODUCT='Area Master';
   function $(id){return document.getElementById(id);}
+  function t(k,f){ return (window.gbsT && window.gbsT(k)) || f; }
   function flash(m,ok){ var el=$('formMsg'); el.textContent=m; el.hidden=false; el.style.color= ok ? 'var(--accent)' : '#c0392b'; }
   function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
   function cap(s,n){ s=(s||'').trim(); return s.length>n ? s.slice(0,n) : s; }
   var form=$('trial-form');
   form.addEventListener('submit', async function(ev){
     ev.preventDefault();
-    if($('f-website').value){ flash('Thanks \u2014 we got your request. I\u2019ll be in touch shortly.',true); form.reset(); return; }
+    if($('f-website').value){ flash(t('form.thanks','Thanks \u2014 we got your request. I\u2019ll be in touch shortly.'),true); form.reset(); return; }
     var name=cap($('f-name').value,200), email=cap($('f-email').value,200), platform=($('f-platform').value||'').trim();
-    if(!name || !validEmail(email)){ flash('Please enter your name and a valid email address.',false); return; }
-    if(!platform){ flash('Please pick which Windows you use.',false); return; }
+    if(!name || !validEmail(email)){ flash(t('form.need','Please enter your name and a valid email address.'),false); return; }
+    if(!platform){ flash(t('form.needplatform','Please pick which Windows you use.'),false); return; }
     var company=cap($('f-company').value,200), phone=cap($('f-phone').value,200);
     var seats=($('f-seats').value||'').trim(), trade=cap($('f-trade').value,200), note=cap($('f-note').value,2000);
     var extra=[]; if(seats) extra.push('Estimator seats: '+seats); if(trade) extra.push('Trade: '+trade);
     var fullNote=cap((extra.length ? extra.join(' | ')+(note ? ('\n'+note) : '') : note),2000);
     var data={ product:PRODUCT, name:name, company:company, email:email, phone:phone, platform:platform, note:fullNote, website:'' };
-    var btn=$('submitBtn'); var orig=btn.textContent; btn.disabled=true; btn.textContent='Sending\u2026'; flash('Sending\u2026',true);
+    var btn=$('submitBtn'); var orig=btn.textContent; btn.disabled=true; btn.textContent=t('form.sending','Sending\u2026'); flash(t('form.sending','Sending\u2026'),true);
     try{
       var r=await fetch(POST_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
       var j=await r.json();
-      if(j && j.ok){ flash('Thanks \u2014 we got your request. I\u2019ll be in touch shortly.',true); form.reset(); btn.textContent='Sent \u2713'; }
-      else { flash((j&&j.error) ? j.error : 'Something went wrong sending that.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig; }
+      if(j && j.ok){ flash(t('form.thanks','Thanks \u2014 we got your request. I\u2019ll be in touch shortly.'),true); form.reset(); btn.textContent=t('form.sent','Sent \u2713'); }
+      else { flash((j&&j.error) ? j.error : t('form.err','Something went wrong sending that.'),false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig; }
     }catch(err){
-      flash('Couldn\u2019t reach the server.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig;
+      flash(t('form.unreach','Couldn\u2019t reach the server.'),false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig;
     }
   });
 })();
 </script>
+<script src="/i18n.js" defer></script>
 </body>
 </html>
