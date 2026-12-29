@@ -73,7 +73,6 @@
       "am.nav.features":"Funciones",
       "am.nav.pricing":"Precios",
       "am.nav.trial":"Prueba gratis",
-      "am.hero.eyebrow":"Te tenemos cubierto.",
       "am.hero.h1":"Paredes. Techos. Molduras. Bien medidas.",
       "am.hero.lead":"CoverD es una app de medici&oacute;n para Windows hecha para <strong>pintores</strong>. Dibuja la habitaci&oacute;n y obt&eacute;n los pies cuadrados de paredes y techos, los pies de moldura y un estimado de galones &mdash; los n&uacute;meros con los que cotizas. Se acabaron los bocetos en papel, las remedidas y las cuentas sobre el cofre de la camioneta.",
       "am.hero.plat":"Funciona en <strong>Windows 10 y 11, incluidas las tabletas Windows ARM</strong> &mdash; las &uacute;nicas plataformas que admite hoy.",
