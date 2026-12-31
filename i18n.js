@@ -81,7 +81,7 @@
       "am.hero.cta2":"Mira lo que hace",
       "am.demo.h2":"M&iacute;ralo en acci&oacute;n",
       "am.demo.eyebrow":"Anuncio de 53 segundos",
-      "am.demo.cap":"Dibuja la habitaci&oacute;n, m&iacute;rala en 3D y obt&eacute;n paredes por color, techos, molduras y galones &mdash; todo en aproximadamente un minuto. &nbsp;<a href='https://youtu.be/uE7Fa7S_nII' target='_blank' rel='noopener'>Ver en YouTube &#8599;</a>",
+      "am.demo.cap":"Dibuja la habitaci&oacute;n, m&iacute;rala en 3D y obt&eacute;n paredes por color, techos, molduras y galones &mdash; todo en aproximadamente un minuto. &nbsp;<a href='https://youtu.be/6qIrX3xs_5U' target='_blank' rel='noopener'>Ver en YouTube &#8599;</a>",
       "am.feat.h2":"Lo que hace",
       "am.feat.eyebrow":"Hecho para pintores",
       "am.f1.h3":"Dibuja la habitaci&oacute;n a escala",
