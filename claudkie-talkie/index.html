@@ -212,7 +212,7 @@
     var hex=Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
     return CODES.indexOf(hex)>=0;
   }
-  try{ if(localStorage.getItem(KEY)==='1') revealDownloads(); }catch(e){}
+  // No remembered unlock: the access code is required on every visit.
 
   // Step 1 - request access (no code here); on success, show the code box.
   var form=$('req-form');
@@ -242,7 +242,7 @@
   // Step 2 - access code unlocks the download; nothing downloads until the code is right.
   async function tryCode(){
     var cmsg=$('codeMsg');
-    if(await codeOk($('f-code').value)){ try{ localStorage.setItem(KEY,'1'); }catch(e){} revealDownloads(); }
+    if(await codeOk($('f-code').value)){ revealDownloads(); }
     else { flash(cmsg,'That access code isn\u2019t right. Check it and try again.',false); }
   }
   var codeBtn=$('codeBtn'); if(codeBtn){ codeBtn.addEventListener('click', function(ev){ ev.preventDefault(); tryCode(); }); }
