@@ -118,7 +118,7 @@
     <div class="sec-head"><h2>Download</h2></div>
     <div class="consult">
       <div class="pitch">
-        <p>Enter your details and the access code, and the downloads appear right here. No card, no account.</p>
+        <p>Request access below. Once Nate approves it, he emails you a code &mdash; enter the code here and the downloads appear. No card, no account.</p>
         <p style="margin-top:14px"><strong style="color:var(--ink)">Your information stays yours</strong></p>
         <p>The setup instructions tell any Claude that reads them not to share your private or proprietary information over a channel without your okay, and to tell you the first time someone asks for it.</p>
         <p style="margin-top:14px"><strong style="color:var(--ink)">Good to know before you install</strong></p>
@@ -149,29 +149,37 @@
               </select>
             </div>
           </div>
-          <label for="f-code">Access code <span class="req">*</span></label>
-          <input id="f-code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-          <p class="form-note" style="margin-top:6px">The code comes from Nate. No code? Email <a href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a>.</p>
           <label for="f-note">What will you use it for? (optional)</label>
           <textarea id="f-note" name="note"></textarea>
           <div class="form-actions">
-            <button id="submitBtn" type="submit" class="btn primary">Show me the downloads</button>
+            <button id="submitBtn" type="submit" class="btn primary">Request access</button>
           </div>
           <p id="formMsg" hidden></p>
           <p id="mailFallback" class="form-note" hidden>Couldn&rsquo;t send that automatically &mdash; please email <a href="mailto:nate@goodestboysoftware.com">nate@goodestboysoftware.com</a> and I&rsquo;ll send you the files.</p>
+          <p class="form-note" style="margin-top:14px">Already have a code? <a id="haveCode" href="#">Enter it here.</a></p>
         </form>
 
+        <div id="code-step" class="card" hidden>
+          <h3 style="font-size:19px">Enter your access code</h3>
+          <p style="color:var(--muted);margin:8px 0 0">Nate emails you the code once he approves your request. Type it in and the downloads unlock.</p>
+          <label for="f-code">Access code <span class="req">*</span></label>
+          <input id="f-code" name="code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <div class="form-actions">
+            <button id="codeBtn" type="button" class="btn primary">Unlock the download</button>
+          </div>
+          <p id="codeMsg" hidden></p>
+        </div>
+
         <div id="downloads" class="card" hidden>
-          <h3 style="font-size:19px">Thanks &mdash; here are the downloads</h3>
+          <h3 style="font-size:19px">Here are the downloads</h3>
           <div class="dl">
             <a class="btn primary" href="/downloads/Claudkie-Talkie.apk" download>Android app <small>.apk</small></a>
             <a class="btn primary" href="/downloads/Claudkie-Talkie.zip" download>Windows app + everything <small>.zip</small></a>
-            <a class="btn ghost" href="/downloads/INSTALL-WITH-CLAUDE.md">Setup instructions to hand to Claude <small>.md</small></a>
           </div>
           <ul class="dl-notes">
             <li><strong>Android:</strong> open the .apk on the phone and allow the install when Android asks about apps from outside the Play Store.</li>
             <li><strong>Windows:</strong> unzip, then run <span class="mono">windows\Claudkie-Talkie.exe</span>. It opens the app in its own window. Needs Microsoft Edge.</li>
-            <li><strong>With Claude:</strong> give Claude the unzipped folder and the instructions file, and it can do the setup and join channels itself.</li>
+            <li><strong>With Claude:</strong> the setup instructions are inside the download &mdash; give Claude the unzipped folder and it can do the setup and join channels itself.</li>
           </ul>
         </div>
       </div>
@@ -191,10 +199,11 @@
   var PRODUCT='Claudkie-Talkie';
   var KEY='ckt-download-unlocked';
   function $(id){return document.getElementById(id);}
-  function flash(m,ok){ var el=$('formMsg'); el.textContent=m; el.hidden=false; el.style.color= ok ? 'var(--accent)' : '#c0392b'; }
+  function flash(el,m,ok){ el.textContent=m; el.hidden=false; el.style.color= ok ? 'var(--accent)' : '#c0392b'; }
   function validEmail(e){ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
   function cap(s,n){ s=(s||'').trim(); return s.length>n ? s.slice(0,n) : s; }
-  function reveal(){ $('req-form').hidden=true; $('downloads').hidden=false; }
+  function showCodeStep(){ $('req-form').hidden=true; $('downloads').hidden=true; $('code-step').hidden=false; var f=$('f-code'); if(f){ try{ f.focus(); }catch(e){} } }
+  function revealDownloads(){ $('req-form').hidden=true; $('code-step').hidden=true; $('downloads').hidden=false; }
   // The access code is compared by its SHA-256, so the code itself is not written in this page.
   var CODES=['06d1d45a045213603624d71bcd156192dbdfdbe8398ed4349c75a3f24a406501'];
   async function codeOk(v){
@@ -203,27 +212,41 @@
     var hex=Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
     return CODES.indexOf(hex)>=0;
   }
-  try{ if(localStorage.getItem(KEY)==='1') reveal(); }catch(e){}
+  try{ if(localStorage.getItem(KEY)==='1') revealDownloads(); }catch(e){}
+
+  // Step 1 - request access (no code here); on success, show the code box.
   var form=$('req-form');
   form.addEventListener('submit', async function(ev){
     ev.preventDefault();
-    if($('f-website').value){ flash('Thanks \u2014 we got your request.',true); form.reset(); return; }
+    var msg=$('formMsg');
+    if($('f-website').value){ flash(msg,'Thanks \u2014 we got your request.',true); form.reset(); return; }
     var name=cap($('f-name').value,200), email=cap($('f-email').value,200);
-    if(!name || !validEmail(email)){ flash('Please enter your name and a valid email address.',false); return; }
-    if(!(await codeOk($('f-code').value))){ flash('That access code isn\u2019t right. Check it and try again.',false); return; }
+    if(!name || !validEmail(email)){ flash(msg,'Please enter your name and a valid email address.',false); return; }
     var device=($('f-device').value||'').trim(), note=cap($('f-note').value,2000);
     var fullNote=cap((device ? 'Device: '+device+(note ? '\n'+note : '') : note),2000);
     var data={ product:PRODUCT, name:name, company:'', email:email, phone:'', platform:'', note:fullNote, website:'' };
-    var btn=$('submitBtn'); var orig=btn.textContent; btn.disabled=true; btn.textContent='Sending\u2026'; flash('Sending\u2026',true);
+    var btn=$('submitBtn'); var orig=btn.textContent; btn.disabled=true; btn.textContent='Sending\u2026'; flash(msg,'Sending\u2026',true);
     try{
       var r=await fetch(POST_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
       var j=await r.json();
-      if(j && j.ok){ try{ localStorage.setItem(KEY,'1'); }catch(e){} reveal(); }
-      else { flash((j&&j.error) ? j.error : 'Something went wrong sending that.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig; }
+      if(j && j.ok){ flash(msg,'Request sent. Once Nate approves it, you\u2019ll get your access code by email \u2014 enter it below to unlock the download.',true); btn.textContent='Request sent'; showCodeStep(); }
+      else { flash(msg,(j&&j.error) ? j.error : 'Something went wrong sending that.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig; }
     }catch(err){
-      flash('Couldn\u2019t reach the server.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig;
+      flash(msg,'Couldn\u2019t reach the server.',false); $('mailFallback').hidden=false; btn.disabled=false; btn.textContent=orig;
     }
   });
+
+  // "Already have a code?" jumps straight to the code box.
+  var have=$('haveCode'); if(have){ have.addEventListener('click', function(ev){ ev.preventDefault(); showCodeStep(); }); }
+
+  // Step 2 - access code unlocks the download; nothing downloads until the code is right.
+  async function tryCode(){
+    var cmsg=$('codeMsg');
+    if(await codeOk($('f-code').value)){ try{ localStorage.setItem(KEY,'1'); }catch(e){} revealDownloads(); }
+    else { flash(cmsg,'That access code isn\u2019t right. Check it and try again.',false); }
+  }
+  var codeBtn=$('codeBtn'); if(codeBtn){ codeBtn.addEventListener('click', function(ev){ ev.preventDefault(); tryCode(); }); }
+  var cin=$('f-code'); if(cin){ cin.addEventListener('keydown', function(ev){ if(ev.key==='Enter'){ ev.preventDefault(); tryCode(); } }); }
 })();
 </script>
 </body>
